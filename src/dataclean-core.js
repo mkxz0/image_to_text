@@ -73,7 +73,7 @@ export function validatePlan(plan, headers) {
     if (!step || typeof step !== "object" || Array.isArray(step) || !own(OPERATION_CATALOG, step.op)) throw new TypeError(`Unsupported operation at step ${index + 1}`);
     const allowed = new Set(["op", ...OPERATION_CATALOG[step.op].params]);
     for (const key of Object.keys(step)) if (!allowed.has(key)) throw new TypeError(`Unexpected parameter '${key}' at step ${index + 1}`);
-    const required = OPERATION_CATALOG[step.op].params;
+    const required = step.op === "remove_duplicates" ? [] : OPERATION_CATALOG[step.op].params;
     for (const key of required) if (!own(step, key)) throw new TypeError(`Missing parameter '${key}' at step ${index + 1}`);
     if (own(step,"column") && !available.has(step.column)) throw new TypeError(`Unknown column '${step.column}'`);
     if (own(step,"columns") && (!Array.isArray(step.columns) || !step.columns.length || step.columns.some(c=>!available.has(c)))) throw new TypeError("columns must contain existing column names");

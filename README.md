@@ -1,43 +1,34 @@
-# DIOS Core
+# نَقِّ البيانات | DataClean
 
-**Decision Intelligence Operating System** — hybrid modular foundation for operational decision intelligence.
+A bilingual, browser-first data cleaning and conversion workspace for CSV, Excel, JSON, and TXT files.
 
-> Release 1 establishes the API and optimization foundation. It includes FastAPI, strict LP/MILP contracts, a solver adapter backed by SciPy/HiGHS, tests, and container configuration. Enterprise connectors, persistent scenarios, approval workflows, and distributed workers are not yet implemented.
+**Product direction:** describe the data operation you need in natural language, review the proposed operation, then apply it. Files should remain in the user's browser whenever practical.
 
-## Run locally
+## Current prototype
 
-Requires Python 3.11+.
+The GitHub Pages site is a static browser application. The current prototype supports:
+- CSV, TSV, TXT, JSON, XLSX, and XLS file opening.
+- Table preview (first 250 rows are rendered in this prototype).
+- Remove duplicate rows, trim whitespace, remove empty rows, lowercase/uppercase a selected column, sort, filter, and remove a column.
+- Undo/redo and reset to the original imported data.
+- Export to CSV, XLSX, and JSON.
+- Arabic/English interface toggle.
+- Browser-local file processing; files are not uploaded by this static prototype.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-uvicorn dios.main:app --app-dir backend --reload
-```
+The current table is a basic preview, not yet a virtualized grid. Natural-language-to-operation planning, semantic search, accounts, recipes, server-side processing, and PDF/OCR are roadmap items, not implemented capabilities.
 
-API: `/health`, `/ready`, and `/docs`.
+## Run
 
-## Run with Docker
+Open `index.html` in a modern browser or deploy the repository with GitHub Pages. The prototype loads SheetJS and PapaParse from public CDNs, so an internet connection is needed for those libraries.
 
-```bash
-docker compose up --build
-```
+## Product roadmap
 
-## Example solve request
+See [docs/roadmap.md](docs/roadmap.md) for staged delivery and [docs/architecture.md](docs/architecture.md) for the target architecture.
 
-```json
-{
-  "name": "sample-production-mix",
-  "sense": "maximize",
-  "variables": [
-    {"name": "chairs", "objective": 25},
-    {"name": "tables", "objective": 40}
-  ],
-  "constraints": [
-    {"name": "wood", "coefficients": {"chairs": 3, "tables": 5}, "upper_bound": 300},
-    {"name": "labor", "coefficients": {"chairs": 4, "tables": 2}, "upper_bound": 200}
-  ]
-}
-```
+## Privacy and security
 
-See [architecture](docs/architecture.md) and [roadmap](docs/roadmap.md). The current solver supports linear objectives and constraints with continuous, integer, and binary variables. It does not yet support QP/MINLP, CP-SAT, stochastic/robust optimization, IIS, or distributed solving.
+The current static prototype processes selected files in the browser and does not upload their contents. This is not a security certification. Files from untrusted sources should be treated cautiously. Before adding AI or server-side processing, implement strict operation allowlists, file signature validation, archive-bomb limits, formula-injection-safe exports, request quotas, and prompt-injection-resistant planning. Never send full files to an AI provider when a small schema/sample is sufficient.
+
+## Deployment boundary
+
+GitHub Pages serves only the static frontend. FastAPI/Polars workers, PostgreSQL, Redis, object storage, authentication, and background jobs require separate services and are not provided by GitHub Pages.

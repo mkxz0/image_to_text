@@ -1,290 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محرك القرار الأمثل — DIOS</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="نظّف وحوّل ملفات CSV وExcel وJSON وTXT بسهولة. ارفع ملفك ونفّذ عمليات البيانات مع بقاء الملف داخل متصفحك.">
+<title>نَقِّ البيانات | DataClean</title>
 <style>
-:root{--bg:#f4f6fb;--p:#fff;--b:#dde3f0;--t:#14192a;--m:#5a6479;--a:#0d9488;--g:#b4812e;--d:#c0392b}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0e17;--p:#11182a;--b:#1f2a42;--t:#e8edf7;--m:#8b97b3;--a:#2dd4bf;--g:#e0b35c;--d:#e06b6b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:Tajawal,'Segoe UI',sans-serif;padding:14px;font-size:15px}
-.w{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.c{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:14px 16px}
-h1{font-size:1.3rem;margin:0 0 6px}h2{font-size:1rem;margin:0 0 8px}h3{font-size:.9rem;margin:14px 0 4px}p,.n{color:var(--m);font-size:.84rem;line-height:1.9;margin:0}
-.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,label.bt{font:inherit;font-size:.84rem;background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:10px;padding:8px 12px;cursor:pointer}
-button:hover,label.bt:hover{border-color:var(--a)}.pri{background:var(--a);color:#fff;border-color:var(--a);font-size:1rem;padding:11px 20px;font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
-.steps div{border:1px dashed var(--b);border-radius:10px;padding:8px 10px;font-size:.84rem}.steps b{color:var(--a);margin-inline-end:6px}
-.kind{flex:1 1 230px;text-align:right;padding:12px}.kind span{display:block;color:var(--m);font-size:.78rem;margin-top:3px}.kind.on{border:2px solid var(--a)}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.8rem}th,td{padding:5px 6px;border-bottom:1px solid var(--b);text-align:center;white-space:nowrap}
-td:first-child,th:first-child{text-align:right}.rn{color:var(--m);font-size:.7rem;width:28px}
-input{font:inherit;font-size:.8rem;width:100%;min-width:64px;background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:6px;padding:5px;text-align:center}
-.big{font-size:1.6rem;font-weight:700;color:var(--g)}.ok{border-color:var(--a)}.bad{border-color:var(--d)}.e{color:var(--d)}.wn{color:var(--g)}.hot{color:var(--g);font-weight:700}
-.sum{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.9rem;line-height:2}
-ul{margin:6px 0 0;padding-inline-start:18px;font-size:.84rem;line-height:1.9}
+:root{font-family:Inter,"Segoe UI",Tahoma,sans-serif;color:#172033;background:#f5f7fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #d9e0ec;background:white;color:#243047;border-radius:10px;padding:9px 13px}button:hover{border-color:#5969df}button.primary{background:#4f5bd5;color:white;border-color:#4f5bd5}button:disabled{opacity:.4;cursor:not-allowed}.app{max-width:1220px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.brand i{font-style:normal;color:#5663d8}.top-actions{display:flex;gap:8px}.hero{background:linear-gradient(120deg,#172448,#3947a8);color:#fff;border-radius:22px;padding:34px;margin-bottom:18px}.hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px}.hero p{max-width:720px;color:#dbe2ff;line-height:1.8;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{border:1px solid #ffffff40;border-radius:30px;padding:6px 11px;font-size:12px}.panel{background:white;border:1px solid #e3e8f1;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 20px #25345a08}.panel h2{font-size:17px;margin:0 0 14px}.muted{color:#718096;font-size:13px;line-height:1.7}.upload{border:2px dashed #cbd4e5;border-radius:14px;text-align:center;padding:32px 16px;background:#fafbff}.upload.drag{background:#eef0ff;border-color:#5865d9}.upload strong{display:block;margin:8px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar input,.toolbar select{border:1px solid #d9e0ec;border-radius:9px;padding:9px;background:#fff;color:#243047;min-width:130px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{background:#f5f7fc;border-radius:10px;padding:9px 13px;font-size:13px}.stat b{font-size:16px;margin-inline-start:5px}.table-wrap{overflow:auto;max-height:470px;border:1px solid #e5e9f1;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #edf0f5;text-align:start}th{position:sticky;top:0;background:#f7f8fc;z-index:1;color:#46516a}tr:hover td{background:#fafbff}.empty{text-align:center;padding:36px;color:#8390a5}.hidden{display:none!important}.status{font-size:13px;color:#5965ce;margin-top:10px;min-height:18px}.footer{text-align:center;color:#8490a3;font-size:12px;padding:20px}.danger{color:#b54747}.opgrid{display:flex;flex-wrap:wrap;gap:8px}.opgrid button{font-size:13px}.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.inline input{max-width:240px}.dir-ltr{direction:ltr;text-align:left}@media(max-width:650px){.app{padding:14px}.hero{padding:24px}.top{align-items:flex-start}.brand{font-size:19px}.panel{padding:15px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
-<body>
-<div class="w">
- <header class="c hero">
-  <div class="brandline"><div class="brand">DIOS <span style="color:#71869e;font-weight:500;letter-spacing:1px">/ DECISION INTELLIGENCE OPERATING SYSTEM</span></div><span class="pill warn">PROTOTYPE · BROWSER-BASED</span></div>
-  <div class="eyebrow">OPERATIONAL DECISION INTELLIGENCE</div>
-  <h1>منظومة ذكاء القرار التشغيلي</h1>
-  <p>منصة لتصميم القرارات التشغيلية وتحسينها رياضياً، عبر تحويل أهداف المؤسسة ومواردها وقيودها إلى نماذج قابلة للحل والقياس والمراجعة. الهدف ليس عرض البيانات فقط؛ بل بناء خطة قرار واضحة توازن بين الربحية والموارد والطلب والقدرة التشغيلية.</p>
-  <div class="herofoot"><span class="pill live">Mathematical Optimization</span><span class="pill">Decision Support</span><span class="pill">Private-by-browser prototype</span><span class="pill warn">ERP / MES / WMS integrations: roadmap</span></div>
-  <div class="steps"><div><b>01</b> نمذجة أهداف وقيود التشغيل</div><div><b>02</b> حل النموذج واختبار الجدوى</div><div><b>03</b> مراجعة الخطة ومفاضلاتها</div><div><b>04</b> اعتماد القرار قبل التنفيذ</div></div>
- </header>
- <section class="metrics">
-  <div class="metric"><b>Model-driven</b><span>القرار ناتج عن نموذج رياضي</span></div>
-  <div class="metric"><b>Deterministic solve</b><span>نتيجة قابلة لإعادة الإنتاج عند ثبات المدخلات</span></div>
-  <div class="metric"><b>Human approval</b><span>مراجعة بشرية قبل أي تنفيذ</span></div>
-  <div class="metric"><b>Modular architecture</b><span>قابلية التوسع لمحركات ونطاقات إضافية</span></div>
- </section>
- <section class="c">
-  <div class="sectionhead"><div><div class="sectiontag">PLATFORM ARCHITECTURE</div><h2>طبقات DIOS المستهدفة</h2></div><span class="pill warn">خريطة معمارية — ليست كلها منفذة بعد</span></div>
-  <div class="arch">
-   <article><span class="num">01 · DATA FOUNDATION</span><strong>تكامل البيانات وجودتها</strong><p>مواءمة البيانات الرئيسية، وحدات القياس، BOM، الطلب، المخزون، والموارد. موصلات ERP وMES وWMS ضمن خارطة التطوير.</p></article>
-   <article><span class="num">02 · MATHEMATICAL MODEL</span><strong>النمذجة الرياضية</strong><p>تعريف متغيرات القرار، القيود الصلبة والمرنة، دوال الهدف، وسياسات المفاضلة بين الأهداف.</p></article>
-   <article><span class="num">03 · SOLVER LAYER</span><strong>طبقة محركات الحل</strong><p>المحرك الحالي HiGHS للنماذج المدعومة. تصميم المنصة يستهدف إضافة MILP وCP-SAT ومحركات تجارية عند الحاجة.</p></article>
-   <article><span class="num">04 · DECISION GOVERNANCE</span><strong>حوكمة القرار</strong><p>مقارنة السيناريوهات، سجل الإصدارات، الموافقات، التتبع والتدقيق قبل أي كتابة عكسية للأنظمة.</p></article>
-  </div>
- </section>
- <section class="c" id="workbench">
-  <div class="sectionhead"><div><div class="sectiontag">LIVE WORKBENCH · CURRENTLY IMPLEMENTED</div><h2>مساحة النماذج التشغيلية</h2><p>جرّب النماذج الحسابية المتاحة حالياً. البيانات التجريبية قابلة للتعديل والاستيراد من Excel.</p></div><span class="pill live">HiGHS + SheetJS</span></div>
-  <div class="c" style="box-shadow:none;background:#0c1929">
-   <h2>١. اختر نطاق القرار</h2><div class="r" id="kinds">
-    <button class="kind" data-k="mix"><b>🏭 تخطيط مزيج الإنتاج</b><span>تحديد كميات المنتجات لتعظيم الربح ضمن حدود الموارد والطاقة.</span></button>
-    <button class="kind" data-k="rep"><b>🛒 تخطيط الشراء والمخزون</b><span>تحديد توقيت وكميات إعادة الطلب عبر فترات مع قيود الميزانية والسعة والتوريد.</span></button></div>
-  </div>
-  <div class="c" style="box-shadow:none;background:#0c1929"><h2>٢. أدخل البيانات وابنِ السيناريو</h2>
-   <p>ابدأ من المثال أو استورد ملفاً. راجع أسماء الأعمدة والوحدات والقيم قبل تشغيل الحل.</p>
-   <div class="r" style="margin:10px 0"><button id="ex">↺ استعادة المثال</button><label class="bt">📥 استيراد Excel / CSV<input id="file" type="file" accept=".xlsx,.xls,.csv" hidden></label><button id="tpl">⬇ تنزيل قالب Excel</button></div><div id="grid"></div>
-  </div>
-  <div class="c" style="box-shadow:none;background:#0c1929"><div class="r"><button class="pri" id="calc">تشغيل محرك القرار ▶</button><span class="n" id="st">جارٍ تحميل محرك الحل…</span></div></div>
-  <div id="out"></div>
- </section>
- <section class="c">
-  <div class="sectionhead"><div><div class="sectiontag">ENGINEERING ROADMAP</div><h2>من النموذج الأولي إلى منصة مؤسسية</h2></div><span class="pill warn">قدرات مستهدفة</span></div>
-  <div class="roadmap">
-   <div><b>تكامل الأنظمة والبيانات</b><small>موصلات آمنة، ETL/MDM، مزامنة البيانات والتحقق من جودتها.</small></div>
-   <div><b>تعدد محركات الحل</b><small>Solver abstraction، جدولة CP-SAT، MILP، وتحسين متين/احتمالي.</small></div>
-   <div><b>DecisionOps</b><small>إصدارات النماذج، اختبارات القبول، مراقبة الأداء، وقياس أثر القرار.</small></div>
-   <div><b>On-Premise & Governance</b><small>نشر داخل بيئة العميل، إدارة الصلاحيات، سجل التدقيق، الموافقات والتراجع.</small></div>
-  </div>
-  <p style="margin-top:12px">تنبيه نطاق: هذه النسخة واجهة ويب تجريبية تعمل داخل المتصفح، وليست بعدُ نشر On-Premise مؤسسياً، ولا تتصل حالياً بأنظمة ERP أو MES أو WMS، ولا تنفذ أوامر شراء أو إنتاج تلقائياً.</p>
- </section>
- <div class="foot">DIOS · Decision Intelligence Operating System · Prototype build</div>
-</div>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';document.head.appendChild(s)"></script>
-<script src="https://cdn.jsdelivr.net/npm/highs@1.8.0/build/highs.js"></script>
-<script id="core">
-var H;
-/* ---------- model + HiGHS ---------- */
-function Model(max){this.max=max;this.v=[];this.r=[];}
-Model.prototype.add=function(n,o,lb,ub,int){this.v.push({n:n,o:o||0,lb:lb||0,ub:ub==null?Infinity:ub,i:!!int});return this.v.length-1;};
-Model.prototype.con=function(c,lo,hi,l){if(Object.keys(c).some(function(j){return c[j]!==0;}))this.r.push({c:c,lo:lo==null?-Infinity:lo,hi:hi==null?Infinity:hi,l:l});};
-function ex(c){var s='';for(var j in c)if(c[j]!==0)s+=(c[j]<0?' - ':' + ')+Math.abs(c[j])+' x'+j;return s||' + 0 x0';}
-function toLP(m,pen,relax){
- var v=m.v.slice(),sl=[],rn={},rows=m.r.map(function(r){return{c:Object.assign({},r.c),lo:r.lo,hi:r.hi,l:r.l};});
- if(pen)rows.forEach(function(r){
-  if(r.hi<Infinity){v.push({o:m.max?-pen:pen,lb:0,ub:Infinity});r.c[v.length-1]=-1;sl.push({j:v.length-1,l:r.l,s:'hi'});}
-  if(r.lo>-Infinity){v.push({o:m.max?-pen:pen,lb:0,ub:Infinity});r.c[v.length-1]=1;sl.push({j:v.length-1,l:r.l,s:'lo'});}});
- var oc={},s='',b='',g='';v.forEach(function(x,j){if(x.o)oc[j]=x.o;});
- s=(m.max?'Maximize':'Minimize')+'\n obj:'+ex(oc)+'\nSubject To\n';
- rows.forEach(function(r,i){
-  var e=ex(r.c),k='r'+i;rn[k]=r.l;
-  if(r.lo===r.hi)s+=' '+k+': '+e+' = '+r.hi+'\n';
-  else{if(r.hi<Infinity){rn[k+'h']=r.l;s+=' '+k+'h: '+e+' <= '+r.hi+'\n';}
-       if(r.lo>-Infinity){rn[k+'l']=r.l;s+=' '+k+'l: '+e+' >= '+r.lo+'\n';}}});
- s+='Bounds\n';v.forEach(function(x,j){if(x.lb!==0||x.ub<Infinity)s+=' '+x.lb+' <= x'+j+(x.ub<Infinity?' <= '+x.ub:'')+'\n';});
- v.forEach(function(x,j){if(x.i&&!relax)g+=' x'+j;});
- if(g)s+='General\n'+g+'\n';
- return{lp:s+'End',rn:rn,sl:sl};
-}
-function run(q){try{return H.solve(q.lp);}catch(e){return{Status:'Error'};}}
-function solve(m){
- var q=toLP(m),r=run(q),o={status:r.Status,x:null,viol:[],sp:{}};
- function xs(r){return m.v.map(function(v,j){var c=r.Columns['x'+j];return c?c.Primal:v.lb;});}
- if(r.Status==='Optimal')o.x=xs(r);
- else if(r.Status==='Infeasible'){
-  var pen=1000*(1+Math.max.apply(null,m.v.map(function(v){return Math.abs(v.o);}))),q2=toLP(m,pen),r2=run(q2);
-  if(r2.Status!=='Optimal')return o;
-  o.status='Relaxed';o.x=xs(r2);var vi={};
-  q2.sl.forEach(function(s){var c=r2.Columns['x'+s.j];if(c&&c.Primal>1e-6){var k=s.l+'|'+s.s;vi[k]=(vi[k]||0)+c.Primal;}});
-  for(var k in vi)o.viol.push({l:k.split('|')[0],side:k.split('|')[1],a:vi[k]});
- } else return o;
- o.obj=m.v.reduce(function(a,v,j){return a+v.o*o.x[j];},0);
- if(o.status==='Optimal'){var q3=toLP(m,0,true),r3=run(q3);
-  if(r3.Status==='Optimal')(r3.Rows||[]).forEach(function(w){var l=q3.rn[w.Name];if(l!==undefined&&Math.abs(w.Dual)>1e-9)o.sp[l]=(o.sp[l]||0)+w.Dual;});}
- return o;
-}
-/* ---------- packs ---------- */
-function mix(d){
- var m=new Model(true),P=d.products,R=d.resources,ix=P.map(function(p){return m.add(p.name,p.profit,p.min,p.max,p.integer);});
- R.forEach(function(r){var c={};P.forEach(function(p,j){c[ix[j]]=r.usage[j];});m.con(c,null,r.limit,r.name);});
- var s=solve(m),o={pack:'mix',status:s.status,viol:s.viol};if(!s.x)return o;
- o.profit=s.obj;o.plan=P.map(function(p,j){return{n:p.name,q:s.x[j]};});
- o.res=R.map(function(r){var u=0;P.forEach(function(p,j){u+=r.usage[j]*s.x[j];});return{n:r.name,u:u,l:r.limit,sp:s.sp[r.name]||0};});
- if(d.current){var cur=d.current,bad=false;R.forEach(function(r){var u=0;P.forEach(function(p,j){u+=r.usage[j]*cur[j];});if(u>r.limit+1e-6)bad=true;});
-  var cp=P.reduce(function(a,p,j){return a+p.profit*cur[j];},0);o.cf={cur:cp,gain:s.obj-cp,bad:bad};}
- return o;
-}
-function sim(d,ord){
- var T=d.periods,B=d.budget,pr=0,bad=[];
- d.skus.forEach(function(s,k){var st=s.init;for(var t=0;t<T;t++){if(t-s.lead>=0)st+=ord[k][t-s.lead];var so=Math.min(st,s.demand[t]);st-=so;
-  pr+=(s.price+s.pen)*so-s.hold*st-s.cost*ord[k][t];if(t===T-1)pr+=s.salv*st;}});
- for(var t=0;t<T;t++){var sp=0;d.skus.forEach(function(s,k){sp+=s.cost*ord[k][t];});if(sp>B+1e-6)bad.push(t+1);}
- return{pr:pr,bad:bad};
-}
-function rep(d){
- var m=new Model(true),T=d.periods,q={},y={},I={};
- d.skus.forEach(function(s,k){for(var t=0;t<T;t++){
-  if(t+s.lead<T)q[k+','+t]=m.add('',-s.cost*s.pack,0,null,true);
-  y[k+','+t]=m.add('',s.price,0,s.demand[t]);
-  I[k+','+t]=m.add('',-s.hold+(t===T-1?s.salv:0),0);
-  q['short,'+k+','+t]=m.add('',-s.pen,0);}});
- d.skus.forEach(function(s,k){for(var t=0;t<T;t++){var c={};c[I[k+','+t]]=1;c[y[k+','+t]]=1;
-  if(t>0)c[I[k+','+(t-1)]]=-1;if(t-s.lead>=0&&q[k+','+(t-s.lead)]!==undefined)c[q[k+','+(t-s.lead)]]=-s.pack;
-  var rhs=t===0?s.init:0;m.con(c,rhs,rhs,'balance');
-  var sc={};sc[y[k+','+t]]=1;sc[q['short,'+k+','+t]]=1;m.con(sc,s.demand[t],null,'تغطية الطلب');}});
- for(var t=0;t<T;t++){var c={},c2={};d.skus.forEach(function(s,k){if(q[k+','+t]!==undefined)c[q[k+','+t]]=s.cost*s.pack;c2[I[k+','+t]]=s.space;});
-  m.con(c,null,d.budget,'الميزانية (فترة '+(t+1)+')');if(d.capacity!=null)m.con(c2,null,d.capacity,'سعة التخزين (فترة '+(t+1)+')');}
- var s0=solve(m),o={pack:'rep',status:s0.status,viol:s0.viol};if(!s0.x)return o;
- o.profit=s0.obj;var td=0,ts=0;
- o.skus=d.skus.map(function(s,k){var so=0,dd=0,ord=[];for(var t=0;t<T;t++){
-  ord.push(q[k+','+t]!==undefined?s0.x[q[k+','+t]]*s.pack:0);so+=s0.x[y[k+','+t]];dd+=s.demand[t];}
-  td+=dd;ts+=so;return{n:s.name,ord:ord,sl:100*so/Math.max(dd,1e-9)};});
- o.sl=100*ts/Math.max(td,1e-9);
- o.tight=Object.keys(s0.sp).filter(function(k){return k!=='balance';}).map(function(k){return[k,s0.sp[k]];});
- if(d.cur){var c=sim(d,d.cur);o.cf={cur:c.pr,gain:s0.obj-c.pr,bad:c.bad.length>0};}
- return o;
-}
-/* ---------- Excel: templates + parsing/validation ---------- */
-var TPL={
- mix:{Products:[['name','profit','min','max','integer'],['كرسي',25,0,'',0],['طاولة',40,0,'',0],['دولاب',70,0,'',0]],
-  Resources:[['name','limit','cost','كرسي','طاولة','دولاب'],['خشب',300,4,3,5,9],['عمالة',200,6,4,2,6],['ماكينة',150,3,2,3,4]],
-  Current:[['name','units'],['كرسي',40],['طاولة',0],['دولاب',0]]},
- rep:{Settings:[['key','value'],['periods',6],['budget',900],['capacity',120]],
-  SKUs:[['name','price','cost','hold','space','init','lead','pack','salvage','shortage_penalty'],['حليب',20,14,0.3,1,20,1,6,0,2],['أرز',35,28,0.1,2,10,0,5,0,0]],
-  Demand:[['name','P1','P2','P3','P4','P5','P6'],['حليب',30,40,35,50,45,40],['أرز',10,12,8,15,14,10]],
-  CurrentOrders:[['name','P1','P2','P3','P4','P5','P6'],['حليب',30,30,30,30,30,0],['أرز',10,10,10,10,10,10]]}};
-function tplWB(k){var wb=XLSX.utils.book_new();for(var n in TPL[k])XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(TPL[k][n]),n);return wb;}
-var AR='٠١٢٣٤٥٦٧٨٩';
-function toNum(v){if(v===''||v==null)return null;if(typeof v==='number')return v;
- var s=String(v).trim().replace(/[٠-٩]/g,function(c){return AR.indexOf(c);}).replace(/٫/g,'.').replace(/[٬،\s]/g,function(c){return c==='،'?',':'';});
- if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');
- if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s);}
-function parse(k,wb){
- var I=[],E=function(s,r,m){I.push({e:1,s:s,r:r,m:m});},W=function(s,r,m){I.push({e:0,s:s,r:r,m:m});};
- function sh(n){var ws=wb.Sheets[n];if(!ws){E(n,0,'الورقة «'+n+'» غير موجودة');return[];}
-  return XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(function(r,i){return{i:i+1,r:r};}).filter(function(x){return x.r.some(function(c){return String(c).trim()!=='';});});}
- function N(s,rn,lab,v,req,def){var x=toNum(v);if(x!==null&&isNaN(x)){E(s,rn,'«'+lab+'» قيمة غير رقمية: '+v);return def;}
-  if(x===null){if(req)E(s,rn,'«'+lab+'» فارغ وهو مطلوب');return def;}if(x<0){E(s,rn,'«'+lab+'» سالب ('+x+')');return def;}return x;}
- function dup(s,L){var seen={};L.forEach(function(x){var c=x.n.toLowerCase();if(seen[c])E(s,x.i,'الاسم «'+x.n+'» مكرر (أول ظهور في الصف '+seen[c]+')');else seen[c]=x.i;});}
- var data=null;
- if(k==='mix'){
-  var pr=sh('Products'),rs=sh('Resources');if(pr.length&&rs.length){
-   var P=[],L=[];pr.slice(1).forEach(function(x){var n=String(x.r[0]).trim();if(!n){E('Products',x.i,'اسم المنتج فارغ');return;}
-    var p=N('Products',x.i,'profit',x.r[1],1,0),mn=N('Products',x.i,'min',x.r[2],0,0),mx=N('Products',x.i,'max',x.r[3],0,null);
-    if(mx!==null&&mn>mx)E('Products',x.i,'الحد الأدنى ('+mn+') أكبر من الأقصى ('+mx+') لـ«'+n+'»');
-    P.push({name:n,profit:p,min:mn,max:mx,integer:toNum(x.r[4])===1});L.push({n:n,i:x.i});});
-   dup('Products',L);var hd=rs[0].r.map(function(c){return String(c).trim().toLowerCase();}),pc=[];
-   P.forEach(function(p,j){var c=hd.indexOf(p.name.toLowerCase(),3);if(c<0)E('Resources',1,'لا يوجد عمود استهلاك للمنتج «'+p.name+'»');pc[j]=c;});
-   hd.slice(3).forEach(function(h){if(h&&!P.some(function(p){return p.name.toLowerCase()===h;}))W('Resources',1,'العمود «'+h+'» لا يطابق أي منتج (تحقق من الإملاء)');});
-   var R=[],L2=[];rs.slice(1).forEach(function(x){var n=String(x.r[0]).trim();if(!n){E('Resources',x.i,'اسم المورد فارغ');return;}
-    var u=P.map(function(p,j){return pc[j]>=0?N('Resources',x.i,'استهلاك '+p.name,x.r[pc[j]],0,0):0;});
-    R.push({name:n,limit:N('Resources',x.i,'limit',x.r[1],1,0),usage:u});L2.push({n:n,i:x.i});});
-   dup('Resources',L2);if(!P.length)E('Products',0,'لا توجد منتجات');if(!R.length)E('Resources',0,'لا توجد موارد');
-   P.forEach(function(p,j){if(R.length&&R.every(function(r){return!r.usage[j];}))E('Resources',0,'المنتج «'+p.name+'» لا يستهلك أي مورد فيصبح الربح غير محدود');});
-   data={products:P,resources:R};
-   if(wb.Sheets.Current){var cm={};sh('Current').slice(1).forEach(function(x){cm[String(x.r[0]).trim().toLowerCase()]=toNum(x.r[1])||0;});
-    data.current=P.map(function(p){return cm[p.name.toLowerCase()]||0;});}}
- } else {
-  var st=sh('Settings'),sk=sh('SKUs'),dm=sh('Demand');if(st.length&&sk.length&&dm.length){
-   var S={};st.slice(1).forEach(function(x){S[String(x.r[0]).trim().toLowerCase()]=x.r[1];});
-   var T=N('Settings',0,'periods',S.periods,1,0),B=N('Settings',0,'budget',S.budget,1,0),cap=N('Settings',0,'capacity',S.capacity,0,null);
-   if(!(T>=1)){E('Settings',0,'عدد الفترات يجب أن يكون 1 أو أكثر');}else{
-    var D={};dm.slice(1).forEach(function(x){var v=[];for(var t=0;t<T;t++)v.push(N('Demand',x.i,'طلب الفترة '+(t+1),x.r[1+t],0,0));D[String(x.r[0]).trim().toLowerCase()]=v;});
-    var K=[],L3=[];sk.slice(1).forEach(function(x){var n=String(x.r[0]).trim();if(!n){E('SKUs',x.i,'اسم الصنف فارغ');return;}
-     var g=function(c,l,rq,df){return N('SKUs',x.i,l,x.r[c],rq,df);},pc=g(1,'price',1,0),co=g(2,'cost',1,0),ld=g(6,'lead',0,0),pk=g(7,'pack',0,1);
-     if(ld!==Math.floor(ld)){E('SKUs',x.i,'مدة التوريد لـ«'+n+'» يجب أن تكون عدداً صحيحاً');ld=0;}
-     if(pk<1){E('SKUs',x.i,'حجم العبوة لـ«'+n+'» يجب أن يكون 1 أو أكثر');pk=1;}
-     if(pc<co)W('SKUs',x.i,'«'+n+'» سعر البيع ('+pc+') أقل من التكلفة ('+co+') — هامش سالب');
-     var dd=D[n.toLowerCase()];if(!dd){E('SKUs',x.i,'لا يوجد طلب للصنف «'+n+'» في ورقة Demand');return;}
-     K.push({name:n,price:pc,cost:co,hold:g(3,'hold',0,0),space:g(4,'space',0,1),init:g(5,'init',0,0),lead:ld,pack:pk,salv:g(8,'salvage',0,0),pen:g(9,'shortage_penalty',0,0),demand:dd});L3.push({n:n,i:x.i});});
-    dup('SKUs',L3);if(!K.length)E('SKUs',0,'لا توجد أصناف صالحة');
-    data={periods:T,budget:B,capacity:cap,skus:K};
-    if(wb.Sheets.CurrentOrders){var co2={};sh('CurrentOrders').slice(1).forEach(function(x){var v=[];for(var t=0;t<T;t++)v.push(toNum(x.r[1+t])||0);co2[String(x.r[0]).trim().toLowerCase()]=v;});
-     data.cur=K.map(function(s){return co2[s.name.toLowerCase()]||new Array(T).fill(0);});}}}
- }
- return{ok:data&&!I.some(function(x){return x.e;}),data:data,issues:I};
-}
-</script>
-<script id="ui">
-var out=document.getElementById('out'),st=document.getElementById('st'),grid=document.getElementById('grid'),G={k:'mix',s:{}};
-var LAB={Products:['المنتجات','name اسم المنتج · profit الربح للوحدة · min أقل كمية مطلوبة · max أقصى طلب في السوق (فارغ = بلا حد) · integer اكتب 1 إن كانت الكمية أعداداً صحيحة'],
- Resources:['الموارد والاستهلاك','name اسم المورد · limit المتاح منه · cost تكلفة الوحدة · ثم عمود لكل منتج = كم يستهلك المنتج الواحد من هذا المورد (عنوان العمود = اسم المنتج تماماً)'],
- Current:['ما تنتجه اليوم (اختياري)','للمقارنة: الكمية التي تنتجها فعلاً من كل منتج، ليحسب المحرك كم تكسب بالتحسين'],
- Settings:['الإعدادات العامة','periods عدد الفترات (أيام/أسابيع) · budget ميزانية الشراء لكل فترة · capacity سعة المخزن'],
- SKUs:['الأصناف','price سعر البيع · cost تكلفة الشراء · hold تكلفة تخزين الوحدة لفترة · space المساحة التي تشغلها · init مخزونك الحالي · lead مدة التوريد بالفترات · pack حجم العبوة (يُطلب بمضاعفاتها) · salvage قيمة الباقي آخر المدة · shortage_penalty خسارة إضافية عن كل وحدة لا تُباع'],
- Demand:['الطلب المتوقع','كم تتوقع أن يُباع من كل صنف في كل فترة (P1 = الفترة الأولى...)'],
- CurrentOrders:['ما تطلبه اليوم (اختياري)','للمقارنة: الكميات التي تطلبها فعلاً في كل فترة']};
-function f(n){return(Math.round(n*10)/10).toLocaleString('en');}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function tb(h,rows){return'<div class="sc"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>';}).join('')+'</tr>'+rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+x+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';}
-function load(k){G.k=k;G.s={};for(var n in TPL[k])G.s[n]=TPL[k][n].map(function(r){return r.slice();});draw();}
-function draw(){
- Array.prototype.forEach.call(document.querySelectorAll('.kind'),function(b){b.classList.toggle('on',b.dataset.k===G.k);});
- var h='';for(var n in G.s){var a=G.s[n],w=Math.max.apply(null,a.map(function(r){return r.length;}));
-  h+='<h3>'+LAB[n][0]+'</h3><p>'+LAB[n][1]+'</p><div class="sc"><table>'+a.map(function(r,i){var t='<tr><td class="rn">'+(i+1)+'</td>';
-   for(var j=0;j<w;j++)t+='<td><input data-s="'+n+'" data-r="'+i+'" data-c="'+j+'" value="'+esc(r[j]==null?'':r[j])+'"'+(i===0?' style="font-weight:700"':'')+'></td>';return t+'</tr>';}).join('')+'</table></div>'+
-   '<div class="r" style="margin-top:6px"><button data-add="r" data-s="'+n+'">＋ صف</button><button data-add="c" data-s="'+n+'">＋ عمود</button></div>';}
- grid.innerHTML=h;
-}
-grid.addEventListener('input',function(e){var d=e.target.dataset;if(d.s===undefined||d.r===undefined)return;G.s[d.s][+d.r][+d.c]=e.target.value;});
-grid.addEventListener('click',function(e){var d=e.target.dataset;if(!d.add)return;var a=G.s[d.s],w=Math.max.apply(null,a.map(function(r){return r.length;}));
- if(d.add==='r')a.push(new Array(w).fill(''));else a.forEach(function(r){while(r.length<w)r.push('');r.push('');});draw();});
-document.getElementById('kinds').onclick=function(e){var b=e.target.closest('.kind');if(b){out.innerHTML='';load(b.dataset.k);}};
-document.getElementById('ex').onclick=function(){out.innerHTML='';load(G.k);};
-document.getElementById('tpl').onclick=function(){XLSX.writeFile(tplWB(G.k),'dios_'+G.k+'_template.xlsx');};
-document.getElementById('file').onchange=function(){var fl=this.files[0],inp=this;if(!fl)return;var rd=new FileReader();
- rd.onload=function(){try{var wb=XLSX.read(rd.result,{type:'array'}),s={};
-  for(var n in TPL[G.k])if(wb.Sheets[n])s[n]=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''});
-  if(!Object.keys(s).length)throw 0;G.s=s;draw();out.innerHTML='';st.textContent='تم تحميل الملف في الجداول أعلاه. راجعها ثم اضغط «احسب».';}
-  catch(x){show(null,[{e:1,s:'-',r:0,m:'تعذر قراءة الملف. نزّل القالب واملأه وأعد المحاولة.'}]);}inp.value='';};rd.readAsArrayBuffer(fl);};
-function summary(r){
- if(r.pack==='mix'){var p=r.plan.filter(function(x){return x.q>1e-6;}).map(function(x){return esc(x.n)+' <b>'+f(x.q)+'</b>';}),hot=r.res.slice().sort(function(a,b){return b.sp-a.sp;})[0],s='✅ <b>القرار:</b> أنتج '+(p.join('، ')||'لا شيء')+'.';
-  if(hot&&hot.sp>1e-7)s+='<br>🔎 <b>عنق الزجاجة:</b> «'+esc(hot.n)+'» نفد بالكامل، وكل وحدة إضافية منه تزيد ربحك بنحو <b>'+f(hot.sp)+'</b> جنيه. هذا أول مورد يستحق أن تشتري منه أكثر.';
-  return s;}
- var o=r.skus.filter(function(s){return s.ord[0]>1e-6;}).map(function(s){return esc(s.n)+' <b>'+f(s.ord[0])+'</b> وحدة';});
- return'✅ <b>القرار الآن (الفترة الأولى):</b> '+(o.length?'اطلب '+o.join('، ')+'.':'لا تطلب شيئاً، المخزون الحالي يكفي.')+'<br>📅 باقي الفترات في الجدول أدناه، وتُعاد الحسبة كل فترة ببيانات جديدة.';}
-function show(res,issues){
- var h='';
- if(issues.length)h+='<div class="c '+(res?'':'bad')+'"><h2>'+(res?'ملاحظات على البيانات':'يجب تصحيح هذه الأخطاء أولاً')+'</h2><ul>'+issues.map(function(i){return'<li class="'+(i.e?'e':'wn')+'">'+(i.e?'خطأ':'تنبيه')+' — '+LAB_(i.s)+(i.r?' / صف '+i.r:'')+': '+esc(i.m)+'</li>';}).join('')+'</ul></div>';
- if(res){
-  if(res.status==='Relaxed')h+='<div class="c bad"><h2>لا توجد خطة تحقق كل القيود</h2><p>طلباتك تفوق ما تملكه. هذه أفضل خطة بديلة، والمطلوب لتنفيذ ما طلبت:</p><ul>'+res.viol.map(function(v){return'<li class="e">'+esc(v.l)+': '+(v.side==='hi'?'تحتاج زيادة بمقدار ':'نقص بمقدار ')+f(v.a)+'</li>';}).join('')+'</ul></div>';
-  else if(res.profit===undefined)h+='<div class="c bad">تعذر الحل (الحالة: '+esc(res.status)+'). راجع الأرقام.</div>';
-  if(res.profit!==undefined){
-   h+='<div class="c ok"><p>أقصى ربح ممكن</p><div class="big">'+f(res.profit)+' جنيه</div>';
-   if(res.cf)h+='<p style="margin-top:6px">قرارك الحالي يحقق <b>'+f(res.cf.cur)+'</b> جنيه'+(res.cf.bad?' (ويخالف بعض القيود)':'')+'. المحرك يضيف <b class="hot">'+f(res.cf.gain)+'</b> جنيه.</p>';
-   if(res.sl!==undefined)h+='<p>نسبة تلبية الطلب: '+f(res.sl)+'%</p>';
-   h+='<div class="sum">'+summary(res)+'</div></div>';
-   if(res.pack==='mix')h+='<div class="c"><h2>خطة الإنتاج</h2>'+tb(['المنتج','الكمية'],res.plan.map(function(p){return[esc(p.n),f(p.q)];}))+'</div><div class="c"><h2>الموارد</h2><p>«قيمة الوحدة الإضافية» = كم يزيد ربحك لو توفر منه وحدة أخرى.</p>'+tb(['المورد','المستخدم','المتاح','قيمة الوحدة الإضافية'],res.res.map(function(r){return[esc(r.n),f(r.u),f(r.l),r.sp>1e-7?'<span class="hot">+'+f(r.sp)+' جنيه</span>':'فائض'];}))+'</div>';
-   else{var T=res.skus[0].ord.length;h+='<div class="c"><h2>الطلبيات المثلى (وحدات)</h2>'+tb(['الصنف'].concat(Array.apply(null,Array(T)).map(function(_,i){return'ف'+(i+1);}),['تلبية الطلب']),res.skus.map(function(s){return[esc(s.n)].concat(s.ord.map(f),[f(s.sl)+'%']);}))+'</div>';
-    if(res.tight.length)h+='<div class="c"><h2>أين تضغط الميزانية والمخزن</h2><ul>'+res.tight.map(function(t){return'<li>'+esc(t[0])+': كل جنيه أو وحدة إضافية = <span class="hot">+'+f(t[1])+'</span> جنيه ربح</li>';}).join('')+'</ul></div>';}
-  }}
- out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function LAB_(s){return LAB[s]?LAB[s][0]:s;}
-document.getElementById('calc').onclick=function(){
- if(!H){st.textContent='المحرك لم يكتمل تحميله بعد، انتظر لحظة وأعد الضغط.';return;}
- var wb=XLSX.utils.book_new();for(var n in G.s)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(G.s[n]),n);
- var p=parse(G.k,wb);if(!p.ok){show(null,p.issues);return;}show((G.k==='mix'?mix:rep)(p.data),p.issues);};
-load('mix');
-if(typeof Module==='function'){Module({locateFile:function(x){return'https://cdn.jsdelivr.net/npm/highs@1.8.0/build/'+x;}}).then(function(h){H=h;st.textContent='محرك HiGHS جاهز ✓';})
- .catch(function(){st.textContent='تعذر تحميل محرك HiGHS. تحقق من الاتصال ثم أعد تحميل الصفحة.';});}
-else{st.textContent='لم يتم تحميل مكتبة HiGHS. تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.';}
-</script>
-</body>
-</html>
+<body><main class="app">
+<header class="top"><div class="brand">✳ <i>نَقِّ</i> البيانات <small style="font-size:11px;color:#8792a5;font-weight:500">/ DATACLEAN</small></div><div class="top-actions"><button id="langBtn">English</button><button id="privacyBtn">الخصوصية</button></div></header>
+<section class="hero"><h1 id="heroTitle">بيانات أنظف. قرارات أوضح.</h1><p id="heroText">ارفع ملفك، اختر ما تريد تغييره، وشاهد النتيجة فوراً. ابدأ بأدوات تنظيف عملية، ثم نفّذ عمليات البيانات بلغتك الطبيعية — مع بقاء ملفاتك داخل المتصفح قدر الإمكان.</p><div class="chips"><span>CSV</span><span>Excel</span><span>JSON</span><span>TXT</span><span id="localChip">المعالجة محلياً داخل المتصفح</span></div></section>
+<section class="panel"><h2 id="uploadTitle">1. افتح ملفاً</h2><div class="upload" id="drop"><div style="font-size:30px">⇧</div><strong id="dropTitle">اسحب ملفك إلى هنا أو اختره من جهازك</strong><div class="muted" id="dropSub">CSV · XLSX · XLS · JSON · TXT — لا يتم رفع الملف إلى خادم</div><div style="margin-top:14px"><button class="primary" id="choose">اختيار ملف</button><input id="file" type="file" accept=".csv,.xlsx,.xls,.json,.txt,.tsv" hidden></div></div><div class="status" id="status" aria-live="polite"></div></section>
+<section class="panel"><h2 id="opsTitle">2. أدوات التنظيف والتحويل</h2><div class="opgrid"><button data-op="dedupe" id="dedupe">حذف الصفوف المكررة</button><button data-op="trim" id="trim">تنظيف المسافات</button><button data-op="empty" id="empty">حذف الصفوف الفارغة</button><button data-op="lower" id="lower">تحويل النص إلى lowercase</button><button data-op="upper" id="upper">تحويل النص إلى UPPERCASE</button><button data-op="sort" id="sort">ترتيب تصاعدي</button><button data-op="filter" id="filter">فلترة الصفوف</button><button data-op="removeCol" id="removeCol">حذف عمود</button></div>
+<div class="toolbar" style="margin-top:13px"><select id="column" aria-label="Column"><option value="">العمود</option></select><input id="filterValue" placeholder="قيمة الفلترة..." /><button id="applyFilter">تطبيق الفلتر</button><button id="undo" disabled>↶ تراجع</button><button id="redo" disabled>↷ إعادة</button><button id="reset">إعادة تعيين</button></div><p class="muted" id="opHint" style="margin-top:10px">اختر عموداً ثم نفّذ العملية المناسبة. يمكنك التراجع عن التغييرات وإعادتها.</p></section>
+<section class="panel"><div class="inline" style="justify-content:space-between"><h2 id="previewTitle">3. معاينة البيانات</h2><div class="toolbar"><button id="exportCsv" disabled>تصدير CSV</button><button id="exportXlsx" disabled>تصدير Excel</button><button id="exportJson" disabled>تصدير JSON</button></div></div><div class="stats"><div class="stat"><span id="rowsLabel">الصفوف</span><b id="rows">0</b></div><div class="stat"><span id="colsLabel">الأعمدة</span><b id="cols">0</b></div><div class="stat"><span id="fileLabel">الملف</span><b id="filename">—</b></div></div><div class="table-wrap" id="table"><div class="empty" id="emptyState">لا توجد بيانات بعد. ارفع ملفاً لبدء العمل.</div></div></section>
+<footer class="footer" id="foot">نَقِّ البيانات · نسخة أولية — تتم المعالجة داخل المتصفح، وقد تختلف حدود الملفات حسب ذاكرة جهازك.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let headers=[],rows=[],original=null,history=[],cursor=-1,fileName='data',lang='ar',delimiter=',';
+const text={ar:{heroTitle:'بيانات أنظف. قرارات أوضح.',heroText:'ارفع ملفك، اختر ما تريد تغييره، وشاهد النتيجة فوراً. ابدأ بأدوات تنظيف عملية، ثم نفّذ عمليات البيانات بلغتك الطبيعية — مع بقاء ملفاتك داخل المتصفح قدر الإمكان.',uploadTitle:'1. افتح ملفاً',dropTitle:'اسحب ملفك إلى هنا أو اختره من جهازك',dropSub:'CSV · XLSX · XLS · JSON · TXT — لا يتم رفع الملف إلى خادم',choose:'اختيار ملف',opsTitle:'2. أدوات التنظيف والتحويل',dedupe:'حذف الصفوف المكررة',trim:'تنظيف المسافات',empty:'حذف الصفوف الفارغة',lower:'تحويل النص إلى lowercase',upper:'تحويل النص إلى UPPERCASE',sort:'ترتيب تصاعدي',filter:'فلترة الصفوف',removeCol:'حذف عمود',column:'العمود',filterValue:'قيمة الفلترة...',applyFilter:'تطبيق الفلتر',undo:'↶ تراجع',redo:'↷ إعادة',reset:'إعادة تعيين',opHint:'اختر عموداً ثم نفّذ العملية المناسبة. يمكنك التراجع عن التغييرات وإعادتها.',previewTitle:'3. معاينة البيانات',exportCsv:'تصدير CSV',exportXlsx:'تصدير Excel',exportJson:'تصدير JSON',rowsLabel:'الصفوف',colsLabel:'الأعمدة',fileLabel:'الملف',emptyState:'لا توجد بيانات بعد. ارفع ملفاً لبدء العمل.',localChip:'المعالجة محلياً داخل المتصفح',privacy:'تتم قراءة الملفات ومعالجتها محلياً داخل متصفحك. لا يرسل هذا النموذج ملفاتك إلى خادم. تجنب فتح ملفات غير موثوقة، وتحقق من النتائج قبل استخدامها.',loaded:'تم فتح الملف بنجاح.',bad:'تعذر قراءة الملف. تحقق من الصيغة أو جرّب ملفاً آخر.',need:'اختر عموداً أولاً.',done:'تم تنفيذ العملية.',none:'لم تتغير البيانات.',resetDone:'تمت استعادة البيانات الأصلية.',exported:'تم تجهيز الملف للتنزيل.',english:'English',footer:'نَقِّ البيانات · نسخة أولية — تتم المعالجة داخل المتصفح، وقد تختلف حدود الملفات حسب ذاكرة جهازك.'},
+en:{heroTitle:'Cleaner data. Clearer decisions.',heroText:'Open a file, choose what to change, and preview the result instantly. Start with practical cleaning tools, then express data operations in natural language — while keeping files in your browser whenever possible.',uploadTitle:'1. Open a file',dropTitle:'Drop a file here or choose it from your device',dropSub:'CSV · XLSX · XLS · JSON · TXT — files are not uploaded to a server',choose:'Choose file',opsTitle:'2. Clean and transform',dedupe:'Remove duplicates',trim:'Trim whitespace',empty:'Remove empty rows',lower:'Convert text to lowercase',upper:'Convert text to UPPERCASE',sort:'Sort ascending',filter:'Filter rows',removeCol:'Remove column',column:'Column',filterValue:'Filter value...',applyFilter:'Apply filter',undo:'↶ Undo',redo:'↷ Redo',reset:'Reset',opHint:'Choose a column, then apply an operation. You can undo and redo changes.',previewTitle:'3. Data preview',exportCsv:'Export CSV',exportXlsx:'Export Excel',exportJson:'Export JSON',rowsLabel:'Rows',colsLabel:'Columns',fileLabel:'File',emptyState:'No data yet. Open a file to get started.',localChip:'Processed locally in your browser',privacy:'Files are read and processed locally in your browser. This prototype does not send your files to a server. Avoid untrusted files and verify results before using them.',loaded:'File opened successfully.',bad:'Could not read this file. Check its format or try another file.',need:'Choose a column first.',done:'Operation completed.',none:'No data changes were made.',resetDone:'Original data restored.',exported:'Your file is ready to download.',english:'العربية',footer:'DataClean · Early prototype — processing happens in your browser; file limits depend on device memory.'}};
+function t(k){return text[lang][k]||k}function msg(s){$('status').textContent=s}
+function clone(){return JSON.parse(JSON.stringify({headers,rows}))}
+function save(){const s=clone();history=history.slice(0,cursor+1);history.push(s);if(history.length>40)history.shift();cursor=history.length-1;buttons()}
+function restore(s){headers=s.headers;rows=s.rows;render()}
+function buttons(){$('undo').disabled=cursor<=0;$('redo').disabled=cursor>=history.length-1;['exportCsv','exportXlsx','exportJson','reset'].forEach(id=>$(id).disabled=!headers.length)}
+function render(){ $('rows').textContent=rows.length;$('cols').textContent=headers.length;$('filename').textContent=fileName;$('column').innerHTML='<option value="">'+t('column')+'</option>'+headers.map((h,i)=>'<option value="'+i+'">'+escapeHtml(h)+'</option>').join('');
+if(!headers.length){$('table').innerHTML='<div class="empty">'+t('emptyState')+'</div>';buttons();return}
+const sample=rows.slice(0,250);let html='<table><thead><tr><th>#</th>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead><tbody>';
+sample.forEach((r,i)=>{html+='<tr><td>'+(i+1)+'</td>'+headers.map((_,j)=>'<td>'+escapeHtml(r[j]??'')+'</td>').join('')+'</tr>'});html+='</tbody></table>';$('table').innerHTML=html;buttons()}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseText(content,ext){if(ext==='json'){const x=JSON.parse(content);if(Array.isArray(x)){if(!x.length)return {headers:[],rows:[]};if(typeof x[0]==='object'&&x[0]!==null){const h=[...new Set(x.flatMap(o=>Object.keys(o)))];return {headers:h,rows:x.map(o=>h.map(k=>o[k]??''))}}return {headers:['value'],rows:x.map(v=>[v])}}if(x&&typeof x==='object'){const h=Object.keys(x);return {headers:['key','value'],rows:h.map(k=>[k,x[k]])}}throw Error('JSON shape')}
+if(ext==='csv'||ext==='tsv'||ext==='txt'){let parsed;if(window.Papa){parsed=Papa.parse(content,{skipEmptyLines:'greedy',delimiter:ext==='tsv'?'\t':undefined});}else{const lines=content.split(/\r?\n/).filter(Boolean);parsed={data:lines.map(l=>l.split(ext==='tsv'?'\t':','))}}const a=parsed.data;if(!a.length)return{headers:[],rows:[]};return{headers:a[0].map((v,i)=>String(v||'Column '+(i+1))),rows:a.slice(1).map(r=>headersPad(r,a[0].length))}}
+throw Error('Unsupported')}
+function headersPad(r,n){return Array.from({length:n},(_,i)=>r[i]??'')}
+async function openFile(file){try{fileName=file.name.replace(/\.[^.]+$/,'')||'data';const ext=file.name.split('.').pop().toLowerCase();let data;
+if(['xlsx','xls'].includes(ext)){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});data={headers:(a[0]||[]).map((v,i)=>String(v||'Column '+(i+1))),rows:a.slice(1).map(r=>headersPad(r,(a[0]||[]).length))}}
+else{const content=await file.text();data=parseText(content,ext)}
+headers=data.headers;rows=data.rows;original=clone();history=[];cursor=-1;save();render();msg(t('loaded'))}catch(e){console.error(e);msg(t('bad'))}}
+function requireColumn(){const c=Number($('column').value);if($('column').value===''){msg(t('need'));return null}return c}
+function apply(op){if(!headers.length)return;const c=requireColumn();if(['trim','lower','upper','sort','filter','removeCol'].includes(op)&&c===null)return;const before=JSON.stringify(rows);
+if(op==='dedupe'){const seen=new Set();rows=rows.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true})}
+if(op==='trim')rows=rows.map(r=>r.map(v=>typeof v==='string'?v.trim():v));
+if(op==='empty')rows=rows.filter(r=>r.some(v=>String(v??'').trim()!==''));
+if(op==='lower')rows=rows.map(r=>r.map((v,j)=>j===c&&typeof v==='string'?v.toLowerCase():v));
+if(op==='upper')rows=rows.map(r=>r.map((v,j)=>j===c&&typeof v==='string'?v.toUpperCase():v));
+if(op==='sort')rows=rows.slice().sort((a,b)=>String(a[c]??'').localeCompare(String(b[c]??''),undefined,{numeric:true,sensitivity:'base'}));
+if(op==='filter'){const val=$('filterValue').value.toLocaleLowerCase();rows=rows.filter(r=>String(r[c]??'').toLocaleLowerCase().includes(val))}
+if(op==='removeCol'){headers.splice(c,1);rows=rows.map(r=>r.filter((_,j)=>j!==c))}
+if(before===JSON.stringify(rows)){msg(t('none'));return}save();render();msg(t('done'))}
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);msg(t('exported'))}
+function exportData(kind){if(!headers.length)return;let blob,name=fileName+'_cleaned.'+kind;if(kind==='xlsx'){const ws=XLSX.utils.aoa_to_sheet([headers,...rows]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Cleaned');XLSX.writeFile(wb,name);msg(t('exported'));return}
+if(kind==='json'){const data=rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])));blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'})}
+else{const csv=[headers,...rows].map(r=>r.map(v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n');blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})}download(blob,name)}
+$('choose').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])openFile(e.target.files[0]);e.target.value=''};
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');if(e.dataTransfer.files[0])openFile(e.dataTransfer.files[0])};
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>apply(b.dataset.op));$('applyFilter').onclick=()=>apply('filter');$('undo').onclick=()=>{if(cursor>0){cursor--;restore(history[cursor]);buttons()}};$('redo').onclick=()=>{if(cursor<history.length-1){cursor++;restore(history[cursor]);buttons()}};
+$('reset').onclick=()=>{if(original){restore(JSON.parse(JSON.stringify(original)));save();msg(t('resetDone'))}};$('exportCsv').onclick=()=>exportData('csv');$('exportXlsx').onclick=()=>exportData('xlsx');$('exportJson').onclick=()=>exportData('json');
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';Object.keys(text[lang]).forEach(k=>{if($(k))$(k).textContent=text[lang][k]});$('langBtn').textContent=t('english');$('privacyBtn').textContent=lang==='ar'?'الخصوصية':'Privacy';render()};
+$('privacyBtn').onclick=()=>alert(t('privacy'));
+$('heroTitle').textContent=t('heroTitle');$('heroText').textContent=t('heroText');$('uploadTitle').textContent=t('uploadTitle');$('dropTitle').textContent=t('dropTitle');$('dropSub').textContent=t('dropSub');$('choose').textContent=t('choose');$('opsTitle').textContent=t('opsTitle');$('previewTitle').textContent=t('previewTitle');$('opHint').textContent=t('opHint');$('emptyState').textContent=t('emptyState');$('foot').textContent=t('footer');$('localChip').textContent=t('localChip');
+['dedupe','trim','empty','lower','upper','sort','filter','removeCol','applyFilter','undo','redo','reset','exportCsv','exportXlsx','exportJson','rowsLabel','colsLabel','fileLabel'].forEach(k=>$(k).textContent=t(k));
+render();
+})();
+</script></body></html>

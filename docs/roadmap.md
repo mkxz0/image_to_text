@@ -1,51 +1,61 @@
-# DIOS Core — Technical Roadmap
+# DataClean — Product Roadmap
 
-## Release 1: Core foundation
+Status reflects the repository prototype at the time of this revision. A planned item is not complete until implemented and tested.
 
-### Platform
-- [x] FastAPI application and versioned routes
-- [x] Health and readiness endpoints
-- [x] Environment-based configuration
-- [x] Docker image and Compose topology
-- [ ] CI, dependency scanning, structured logs, request IDs, and metrics
+## Phase 0 — Product foundation
+- [x] Reposition the repository and public page from DIOS to DataClean.
+- [x] Establish browser-first privacy positioning and bilingual direction.
+- [ ] Confirm product name, domain, brand, and analytics/privacy policy.
+- [ ] Migrate static prototype to Next.js + TypeScript + Tailwind.
+- [ ] Add ESLint, unit tests, and CI for the frontend.
 
-### Optimization
-- [x] Solver-neutral request contract
-- [x] HiGHS-backed LP/MILP adapter
-- [x] Continuous, integer, and binary variables
-- [x] Input validation and time limits
-- [ ] IIS/conflict diagnostics and elastic constraints
-- [ ] Independently verified benchmark suite and reproducibility manifest
+## Phase 1 — Browser data core
+- [x] Import CSV, TSV/TXT, JSON, XLSX, and XLS in the browser.
+- [x] Normalize imported content to headers + rows.
+- [x] Basic tabular preview (250 rows rendered; not virtualized).
+- [x] Remove exact duplicate rows, trim whitespace, remove empty rows.
+- [x] Lowercase/uppercase selected column, sort, filter, remove column.
+- [x] Undo/redo, reset, CSV/XLSX/JSON export.
+- [ ] Robust encoding and delimiter detection with explicit user override.
+- [ ] File-signature checks, size/complexity limits, malformed-file diagnostics.
+- [ ] Type inference, null profiling, missing-value and outlier insights.
+- [ ] Split/merge columns, replace, regex, select columns, merge files.
+- [ ] Virtualized grid and large-file browser benchmarks.
+- [ ] Property-based tests and golden fixtures for all parsers/writers.
 
-### Decision models
-- [ ] Migrate production-mix model from browser prototype
-- [ ] Migrate replenishment/inventory model and verify penalty semantics
-- [ ] Domain validation, units of measure, and scenario versioning
+## Phase 2 — Operations Search
+- [ ] Localized operation catalog with descriptions, tags, examples, and schemas.
+- [ ] Search UI and deterministic operation matching.
+- [ ] PostgreSQL full-text search; pgvector semantic retrieval only when useful.
 
-### Data and governance
-- [ ] PostgreSQL schema, migrations, and repositories
-- [ ] Scenario persistence and model version records
-- [ ] Decision audit events and approval workflow
-- [ ] Role-based authorization
-- [ ] Recommendation-only execution boundary until approved
+## Phase 3 — AI-assisted operations
+- [ ] Natural-language request to strict, versioned JSON operation plan.
+- [ ] Validate plan against allowlisted operations and typed parameters.
+- [ ] Preview/diff and explicit user approval before applying.
+- [ ] Send schema and minimal sample only; never upload entire file for planning.
+- [ ] Usage quotas, cost controls, prompt-injection defenses, and audit metadata.
+- [ ] Automatic cleaning suggestions with confidence and explanation.
 
-### Experience and integration
-- [ ] Connect web UI to API
-- [ ] API-side Excel import/export
-- [ ] ERP-neutral integration contract and connector framework
+## Phase 4 — Accounts and recipes
+- [ ] Authentication and account settings.
+- [ ] Save/replay operation recipes.
+- [ ] Usage history and per-user limits.
 
-## Later releases
-- OR-Tools CP-SAT scheduling adapter
-- QP/MINLP solver adapters selected by problem class
-- Robust and stochastic optimization
-- Multiobjective Pareto analysis
-- Distributed workers, queue, and solver grid
-- Demand forecasting as a separate service
-- ERP/MES/WMS/TMS connectors and controlled write-back
-- SSO, tenant isolation, encryption/key management, backup and disaster recovery
-- On-premise/Kubernetes deployment profiles
-- Security and compliance readiness program
+## Phase 5 — Server-side large-file processing
+- [ ] FastAPI + Polars isolated worker containers and queue.
+- [ ] PostgreSQL metadata, Redis queue/rate limits, optional temporary object storage.
+- [ ] Strict CPU, memory, file-size, and execution-time limits.
+- [ ] Automatic deletion and user-visible retention policy.
 
-## Definition of done
+## Phase 6 — Hardening and launch
+- [ ] OWASP review, upload abuse tests, formula-injection tests, and penetration test.
+- [ ] Load tests, monitoring, backup/restore, privacy policy, and terms.
+- [ ] Closed beta, feedback loop, and public release.
 
-A capability is not complete until it has a versioned contract, validation, automated tests, benchmark/acceptance cases, operational failure behavior, and documentation of assumptions and limits.
+## Phase 7 — Post-launch
+- [ ] PDF parsing and OCR.
+- [ ] Paid plans, API access, and carefully selected advertising if appropriate.
+
+## Explicit non-goals for the current static prototype
+
+No AI planner, account system, recipe persistence, server-side processing, PDF/OCR, semantic search, or production-grade virtualized grid is currently implemented.

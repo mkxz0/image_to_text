@@ -18,7 +18,11 @@ class HighsSolver(SolverAdapter):
         if request.sense == "maximize":
             objective = -objective
 
-        lower = np.array([-np.inf if v.lower_bound is None else v.lower_bound for v in variables], dtype=float)
+        lower = np.array([
+            0.0 if v.kind == "binary" and v.lower_bound is None
+            else -np.inf if v.lower_bound is None else v.lower_bound
+            for v in variables
+        ], dtype=float)
         upper = np.array([
             1.0 if v.kind == "binary" and v.upper_bound is None
             else np.inf if v.upper_bound is None else v.upper_bound

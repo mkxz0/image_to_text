@@ -27,18 +27,54 @@ ul{margin:6px 0 0;padding-inline-start:18px;font-size:.84rem;line-height:1.9}
 </head>
 <body>
 <div class="w">
- <div class="c"><h1>محرك القرار الأمثل</h1>
-  <p>يجيبك بالأرقام عن سؤال واحد: «بما أملكه من موارد وميزانية ومخزن، ما أفضل خطة تحقق أعلى ربح؟» المعادلات تُحل داخل متصفحك وبياناتك لا تُرسل لأي مكان.</p>
-  <div class="steps"><div><b>١</b>اختر نوع نشاطك</div><div><b>٢</b>عدّل الأرقام في الجداول (أو ارفع ملف Excel)</div><div><b>٣</b>اضغط «احسب» واقرأ القرار</div></div></div>
- <div class="c"><h2>١. نوع النشاط</h2><div class="r" id="kinds">
-  <button class="kind" data-k="mix"><b>🏭 مصنع أو ورشة</b><span>كم أنتج من كل منتج لأحقق أعلى ربح؟</span></button>
-  <button class="kind" data-k="rep"><b>🛒 متجر أو مخزن</b><span>كم أطلب من كل صنف ومتى، دون تكدّس أو نقص؟</span></button></div></div>
- <div class="c"><h2>٢. بياناتك</h2>
-  <p>الأرقام الظاهرة مثال جاهز، غيّرها إلى أرقامك. الخلية الفارغة تعني «لا يوجد». لحذف صف امسح خلاياه.</p>
-  <div class="r" style="margin:8px 0"><button id="ex">↺ العودة للمثال</button><label class="bt">📥 رفع ملف Excel<input id="file" type="file" accept=".xlsx,.xls,.csv" hidden></label><button id="tpl">⬇ تنزيل قالب Excel</button></div>
-  <div id="grid"></div></div>
- <div class="c"><div class="r"><button class="pri" id="calc">٣. احسب القرار الأمثل ▶</button><span class="n" id="st">جارٍ تحميل المحرك…</span></div></div>
- <div id="out"></div>
+ <header class="c hero">
+  <div class="brandline"><div class="brand">DIOS <span style="color:#71869e;font-weight:500;letter-spacing:1px">/ DECISION INTELLIGENCE OPERATING SYSTEM</span></div><span class="pill warn">PROTOTYPE · BROWSER-BASED</span></div>
+  <div class="eyebrow">OPERATIONAL DECISION INTELLIGENCE</div>
+  <h1>منظومة ذكاء القرار التشغيلي</h1>
+  <p>منصة لتصميم القرارات التشغيلية وتحسينها رياضياً، عبر تحويل أهداف المؤسسة ومواردها وقيودها إلى نماذج قابلة للحل والقياس والمراجعة. الهدف ليس عرض البيانات فقط؛ بل بناء خطة قرار واضحة توازن بين الربحية والموارد والطلب والقدرة التشغيلية.</p>
+  <div class="herofoot"><span class="pill live">Mathematical Optimization</span><span class="pill">Decision Support</span><span class="pill">Private-by-browser prototype</span><span class="pill warn">ERP / MES / WMS integrations: roadmap</span></div>
+  <div class="steps"><div><b>01</b> نمذجة أهداف وقيود التشغيل</div><div><b>02</b> حل النموذج واختبار الجدوى</div><div><b>03</b> مراجعة الخطة ومفاضلاتها</div><div><b>04</b> اعتماد القرار قبل التنفيذ</div></div>
+ </header>
+ <section class="metrics">
+  <div class="metric"><b>Model-driven</b><span>القرار ناتج عن نموذج رياضي</span></div>
+  <div class="metric"><b>Deterministic solve</b><span>نتيجة قابلة لإعادة الإنتاج عند ثبات المدخلات</span></div>
+  <div class="metric"><b>Human approval</b><span>مراجعة بشرية قبل أي تنفيذ</span></div>
+  <div class="metric"><b>Modular architecture</b><span>قابلية التوسع لمحركات ونطاقات إضافية</span></div>
+ </section>
+ <section class="c">
+  <div class="sectionhead"><div><div class="sectiontag">PLATFORM ARCHITECTURE</div><h2>طبقات DIOS المستهدفة</h2></div><span class="pill warn">خريطة معمارية — ليست كلها منفذة بعد</span></div>
+  <div class="arch">
+   <article><span class="num">01 · DATA FOUNDATION</span><strong>تكامل البيانات وجودتها</strong><p>مواءمة البيانات الرئيسية، وحدات القياس، BOM، الطلب، المخزون، والموارد. موصلات ERP وMES وWMS ضمن خارطة التطوير.</p></article>
+   <article><span class="num">02 · MATHEMATICAL MODEL</span><strong>النمذجة الرياضية</strong><p>تعريف متغيرات القرار، القيود الصلبة والمرنة، دوال الهدف، وسياسات المفاضلة بين الأهداف.</p></article>
+   <article><span class="num">03 · SOLVER LAYER</span><strong>طبقة محركات الحل</strong><p>المحرك الحالي HiGHS للنماذج المدعومة. تصميم المنصة يستهدف إضافة MILP وCP-SAT ومحركات تجارية عند الحاجة.</p></article>
+   <article><span class="num">04 · DECISION GOVERNANCE</span><strong>حوكمة القرار</strong><p>مقارنة السيناريوهات، سجل الإصدارات، الموافقات، التتبع والتدقيق قبل أي كتابة عكسية للأنظمة.</p></article>
+  </div>
+ </section>
+ <section class="c" id="workbench">
+  <div class="sectionhead"><div><div class="sectiontag">LIVE WORKBENCH · CURRENTLY IMPLEMENTED</div><h2>مساحة النماذج التشغيلية</h2><p>جرّب النماذج الحسابية المتاحة حالياً. البيانات التجريبية قابلة للتعديل والاستيراد من Excel.</p></div><span class="pill live">HiGHS + SheetJS</span></div>
+  <div class="c" style="box-shadow:none;background:#0c1929">
+   <h2>١. اختر نطاق القرار</h2><div class="r" id="kinds">
+    <button class="kind" data-k="mix"><b>🏭 تخطيط مزيج الإنتاج</b><span>تحديد كميات المنتجات لتعظيم الربح ضمن حدود الموارد والطاقة.</span></button>
+    <button class="kind" data-k="rep"><b>🛒 تخطيط الشراء والمخزون</b><span>تحديد توقيت وكميات إعادة الطلب عبر فترات مع قيود الميزانية والسعة والتوريد.</span></button></div>
+  </div>
+  <div class="c" style="box-shadow:none;background:#0c1929"><h2>٢. أدخل البيانات وابنِ السيناريو</h2>
+   <p>ابدأ من المثال أو استورد ملفاً. راجع أسماء الأعمدة والوحدات والقيم قبل تشغيل الحل.</p>
+   <div class="r" style="margin:10px 0"><button id="ex">↺ استعادة المثال</button><label class="bt">📥 استيراد Excel / CSV<input id="file" type="file" accept=".xlsx,.xls,.csv" hidden></label><button id="tpl">⬇ تنزيل قالب Excel</button></div><div id="grid"></div>
+  </div>
+  <div class="c" style="box-shadow:none;background:#0c1929"><div class="r"><button class="pri" id="calc">تشغيل محرك القرار ▶</button><span class="n" id="st">جارٍ تحميل محرك الحل…</span></div></div>
+  <div id="out"></div>
+ </section>
+ <section class="c">
+  <div class="sectionhead"><div><div class="sectiontag">ENGINEERING ROADMAP</div><h2>من النموذج الأولي إلى منصة مؤسسية</h2></div><span class="pill warn">قدرات مستهدفة</span></div>
+  <div class="roadmap">
+   <div><b>تكامل الأنظمة والبيانات</b><small>موصلات آمنة، ETL/MDM، مزامنة البيانات والتحقق من جودتها.</small></div>
+   <div><b>تعدد محركات الحل</b><small>Solver abstraction، جدولة CP-SAT، MILP، وتحسين متين/احتمالي.</small></div>
+   <div><b>DecisionOps</b><small>إصدارات النماذج، اختبارات القبول، مراقبة الأداء، وقياس أثر القرار.</small></div>
+   <div><b>On-Premise & Governance</b><small>نشر داخل بيئة العميل، إدارة الصلاحيات، سجل التدقيق، الموافقات والتراجع.</small></div>
+  </div>
+  <p style="margin-top:12px">تنبيه نطاق: هذه النسخة واجهة ويب تجريبية تعمل داخل المتصفح، وليست بعدُ نشر On-Premise مؤسسياً، ولا تتصل حالياً بأنظمة ERP أو MES أو WMS، ولا تنفذ أوامر شراء أو إنتاج تلقائياً.</p>
+ </section>
+ <div class="foot">DIOS · Decision Intelligence Operating System · Prototype build</div>
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';document.head.appendChild(s)"></script>
 <script src="https://cdn.jsdelivr.net/npm/highs@1.8.0/build/highs.js"></script>
@@ -105,11 +141,13 @@ function rep(d){
  var m=new Model(true),T=d.periods,q={},y={},I={};
  d.skus.forEach(function(s,k){for(var t=0;t<T;t++){
   if(t+s.lead<T)q[k+','+t]=m.add('',-s.cost*s.pack,0,null,true);
-  y[k+','+t]=m.add('',s.price+s.pen,0,s.demand[t]);
-  I[k+','+t]=m.add('',-s.hold+(t===T-1?s.salv:0),0);}});
+  y[k+','+t]=m.add('',s.price,0,s.demand[t]);
+  I[k+','+t]=m.add('',-s.hold+(t===T-1?s.salv:0),0);
+  q['short,'+k+','+t]=m.add('',-s.pen,0);}});
  d.skus.forEach(function(s,k){for(var t=0;t<T;t++){var c={};c[I[k+','+t]]=1;c[y[k+','+t]]=1;
   if(t>0)c[I[k+','+(t-1)]]=-1;if(t-s.lead>=0&&q[k+','+(t-s.lead)]!==undefined)c[q[k+','+(t-s.lead)]]=-s.pack;
-  var rhs=t===0?s.init:0;m.con(c,rhs,rhs,'balance');}});
+  var rhs=t===0?s.init:0;m.con(c,rhs,rhs,'balance');
+  var sc={};sc[y[k+','+t]]=1;sc[q['short,'+k+','+t]]=1;m.con(sc,s.demand[t],null,'تغطية الطلب');}});
  for(var t=0;t<T;t++){var c={},c2={};d.skus.forEach(function(s,k){if(q[k+','+t]!==undefined)c[q[k+','+t]]=s.cost*s.pack;c2[I[k+','+t]]=s.space;});
   m.con(c,null,d.budget,'الميزانية (فترة '+(t+1)+')');if(d.capacity!=null)m.con(c2,null,d.capacity,'سعة التخزين (فترة '+(t+1)+')');}
  var s0=solve(m),o={pack:'rep',status:s0.status,viol:s0.viol};if(!s0.x)return o;
@@ -244,8 +282,9 @@ document.getElementById('calc').onclick=function(){
  var wb=XLSX.utils.book_new();for(var n in G.s)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(G.s[n]),n);
  var p=parse(G.k,wb);if(!p.ok){show(null,p.issues);return;}show((G.k==='mix'?mix:rep)(p.data),p.issues);};
 load('mix');
-Module({locateFile:function(x){return'https://cdn.jsdelivr.net/npm/highs@1.8.0/build/'+x;}}).then(function(h){H=h;st.textContent='المحرك جاهز ✓';})
- .catch(function(){st.textContent='تعذر تحميل المحرك. تأكد من الاتصال بالإنترنت.';});
+if(typeof Module==='function'){Module({locateFile:function(x){return'https://cdn.jsdelivr.net/npm/highs@1.8.0/build/'+x;}}).then(function(h){H=h;st.textContent='محرك HiGHS جاهز ✓';})
+ .catch(function(){st.textContent='تعذر تحميل محرك HiGHS. تحقق من الاتصال ثم أعد تحميل الصفحة.';});}
+else{st.textContent='لم يتم تحميل مكتبة HiGHS. تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.';}
 </script>
 </body>
 </html>

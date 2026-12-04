@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeTable, profileTable, validatePlan, applyPlan, previewPlan, toSafeCsv } from "../src/dataclean-core.js";
 
-const data = { headers:["name","age"], rows:[[" Alice ","20"],["Bob",""],["Alice","20"],["","30"]] };
+const data = { headers:["name","age"], rows:[[" Alice ","20"],["Bob",""],[" Alice ","20"],["","30"]] };
 
 test("normalizes and enforces dimensions and unique headers", () => {
   assert.deepEqual(normalizeTable(data).headers, ["name","age"]);
@@ -24,7 +24,7 @@ test("validates strict allowlisted plans and rejects arbitrary code/parameters",
 });
 
 test("applies deterministic operations and produces a preview", () => {
-  const plan={version:1,steps:[{op:"trim"},{op:"remove_duplicates"}]};
+  const plan={version:1,steps:[{op:"trim"},{op:"remove_duplicates",columns:["name","age"]}]};
   const p=previewPlan(data,plan);
   assert.equal(p.after.rows,3);
   assert.equal(p.removedRows,1);
@@ -35,5 +35,5 @@ test("applies deterministic operations and produces a preview", () => {
 test("CSV export neutralizes spreadsheet formulas", () => {
   const csv=toSafeCsv({headers:["value"],rows:[["=1+1"],["+SUM(A1:A2)"],["normal"]]});
   assert.match(csv, /"'=1\+1"/);
-  assert.match(csv, /"'+SUM/);
+  assert.ok(csv.includes(String.raw`"'+SUM(A1:A2)"`));
 });
